@@ -1,12 +1,12 @@
-# 下载cita-0.8.0的docker镜像
+# 下载cita-0.8.1的docker镜像
 
 请先确保自己的计算机上已安装好docker，如果没有请参考[官方文档](https://docs.docker.com/engine/installation/)
 
 ```bash
-docker pull sbwdlihao/cita-0.8.0
+docker pull sbwdlihao/cita-0.8.1
 ```
 
-镜像包含cita 0.8.0运行的所有环境
+镜像包含cita 0.8.1运行的所有环境
 
 1. 已经执行了make release，生成了可执行文件
 2. 已经执行了cd admintool && ./admintool，生成了4个node的配置文件
@@ -16,7 +16,7 @@ docker pull sbwdlihao/cita-0.8.0
 # 运行cita镜像
 
 ```bash
-docker run -it sbwdlihao/cita-0.8.0 bash
+docker run -it sbwdlihao/cita-0.8.1 bash
 ```
 
 成功运行后将会进入交互式bash环境
@@ -264,11 +264,15 @@ send tx num:1000, start h:84, end h:89, Total time:12s
 主要是测试断开1个节点后重新加入节点能否重新恢复，比如下面是节点3在断开前的最新状态，然后断开节点3
 
 ```bash
-2017-07-26 17:47:27,868 - INFO - -------chain update 11-------
-2017-07-26 17:47:27,868 - INFO - chain after sync-----11-----10
-2017-07-26 17:47:30,866 - INFO - current_hash: 8bccf4b480090ba365898357b4008b7a389cc4eda7cb0c75b4d7f2917efe657d
-2017-07-26 17:47:30,867 - INFO - -------chain update 12-------
-2017-07-26 17:47:30,867 - INFO - chain after sync-----12-----11
+2017-07-31 04:16:56,737 - INFO - current_hash: 0b9cc86a55626dfc3d9c79f5496d7ac2ce3082d3d8a4cf2408eeb491eb6ceabc
+2017-07-31 04:16:56,738 - INFO - -------chain update 14-------
+2017-07-31 04:16:56,738 - INFO - chain after sync-----14-----13
+2017-07-31 04:16:59,762 - INFO - current_hash: 2fae31a3b4c88cc3c09a88c7d0cbca4fbc3197e9b603b3486805e26b55694bcd
+2017-07-31 04:16:59,763 - INFO - -------chain update 15-------
+2017-07-31 04:16:59,763 - INFO - chain after sync-----15-----15
+2017-07-31 04:17:02,765 - INFO - current_hash: 7d9827ab78eb24a31ca5dafcef3f9e28e1b347bdcbf7faf948be1a1731d206a2
+2017-07-31 04:17:02,765 - INFO - -------chain update 16-------
+2017-07-31 04:17:02,765 - INFO - chain after sync-----16-----16
 ^C
 root@a8fcb1a7ecca:~/cita# ./admintool/release/node3/cita stop 3
 ```
@@ -277,13 +281,15 @@ root@a8fcb1a7ecca:~/cita# ./admintool/release/node3/cita stop 3
 
 ```bash
 root@a8fcb1a7ecca:~/cita# ./admintool/release/node2/cita chain 2
-2017-07-26 17:21:42,754 - INFO - current_hash: 2017-07-26 17:31:05,868 - INFO - chain after sync-----14-----13
-2017-07-26 17:31:08,882 - INFO - current_hash: 66fb86c8b25fb2cd730ac13f8c95e487724b5c5a5cbc5a3aa5691be72f377215
-2017-07-26 17:31:08,882 - INFO - -------chain update 15-------
-2017-07-26 17:31:08,882 - INFO - chain after sync-----15-----14
-2017-07-26 17:31:11,891 - INFO - current_hash: 374a8c5c3afb5de01ba14d419e9870a621afa8474016d7e7872c0cfa8ebeb987
-2017-07-26 17:31:11,891 - INFO - -------chain update 16-------
-2017-07-26 17:31:11,891 - INFO - chain after sync-----16-----16
+2017-07-31 04:17:20,832 - INFO - current_hash: 5971b704f0c2e5caa6809dcfcf6a2190b288c44840d33b8b0aae16fcea60a56d
+2017-07-31 04:17:20,832 - INFO - -------chain update 20-------
+2017-07-31 04:17:20,832 - INFO - chain after sync-----20-----19
+2017-07-31 04:17:23,863 - INFO - current_hash: 45587b9a1b761815be4699d5d405ee577138bfa48a396377fbbab68714462e67
+2017-07-31 04:17:23,863 - INFO - -------chain update 21-------
+2017-07-31 04:17:23,863 - INFO - chain after sync-----21-----21
+2017-07-31 04:17:26,846 - INFO - current_hash: b79ee3dd2ea8fadf36ca720c709f20970834a961314946824f9e5d21706e89d1
+2017-07-31 04:17:26,846 - INFO - -------chain update 22-------
+2017-07-31 04:17:26,846 - INFO - chain after sync-----22-----21
 ```
 
 节点2能正常共识，good！重启节点3
@@ -296,35 +302,70 @@ bin/consensus_tendermint -c consensus.json          6576 00:00:00
 bin/jsonrpc --jsonrpc-port 1340                     6577 00:00:00
 bin/chain -c genesis.json                           6578 00:00:00
 root@a3260c79fd3b:~/cita# ./admintool/release/node3/cita chain 3
-2017-07-26 17:48:12,128 - INFO - CITA:chain
-2017-07-26 17:48:12,179 - INFO - Session initialized
-2017-07-26 17:48:12,229 - INFO - Session initialized
-2017-07-26 17:48:12,571 - INFO - init status 12, [96, 2, 88, 80, 222, 94, 119, 187, 171, 83, 12, 5, 176, 220, 93, 78, 41, 83, 191, 157, 248, 222, 186, 119, 233, 79, 124, 28, 61, 207, 179, 231]
-2017-07-26 17:48:12,620 - INFO - Session initialized
-2017-07-26 17:48:20,625 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:48:28,625 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:48:36,627 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:48:44,628 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:48:52,629 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:49:00,630 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:49:08,631 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:49:16,631 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:49:24,632 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-2017-07-26 17:49:32,634 - INFO - sync_status 60025850de5e77bbab530c05b0dc5d4e2953bf9df8deba77e94f7c1c3dcfb3e7, 12
-。。。。。。。
+2017-07-31 04:17:56,999 - INFO - chain after sync-----25-----27
+2017-07-31 04:17:57,000 - INFO - current_hash: 56f3ded34790781fdab13b10e368f848cfce8b170e59d414fd17818d54337166
+2017-07-31 04:17:57,000 - INFO - -------chain update 26-------
+2017-07-31 04:17:57,000 - INFO - chain after sync-----26-----27
+2017-07-31 04:17:57,000 - INFO - current_hash: 69f4500c332834824ffcf771ffebc81233206ee5aa2e61f491494a904cfca01e
+2017-07-31 04:17:57,000 - INFO - -------chain update 27-------
+2017-07-31 04:17:57,000 - INFO - chain after sync-----27-----27
+2017-07-31 04:17:57,013 - INFO - current_hash: 0ee5bfa33e733489e9ca7240555a7432f4f54139d700c57b2184ac5066c55a5a
+2017-07-31 04:17:57,013 - INFO - -------chain update 28-------
+2017-07-31 04:17:57,013 - INFO - chain after sync-----28-----28
+2017-07-31 04:18:00,011 - INFO - current_hash: 1cc879c384e368fc69fddfa170108827c610e973916cdcc1e08926718ff49f28
+2017-07-31 04:18:00,011 - INFO - -------chain update 29-------
+2017-07-31 04:18:00,011 - INFO - chain after sync-----29-----29
 ```
 
-节点3不知道是什么情况一直是sync_status状态，可能是遇到bug了。继续关闭节点2，然后观察节点1的chain状态，可以发现节点共识停止，good！
+节点3能重新恢复，very good！。同时关闭节点3和节点2，然后观察节点1的chain状态，可以发现节点共识停止，good！
 
 ```bash
+root@a3260c79fd3b:~/cita# ./admintool/release/node3/cita stop 3
 root@a3260c79fd3b:~/cita# ./admintool/release/node2/cita stop 2
 root@a3260c79fd3b:~/cita# ./admintool/release/node1/cita chain 1
-2017-07-26 17:54:51,534 - INFO - -------chain update 110-------
-2017-07-26 17:54:51,534 - INFO - chain after sync-----110-----110
-2017-07-26 17:54:59,535 - INFO - sync_status 60e8da53e1cf594157dddb3fb36b7a627d561a8809513073ed6bdff63cfa35ba, 110
-2017-07-26 17:55:07,535 - INFO - sync_status 60e8da53e1cf594157dddb3fb36b7a627d561a8809513073ed6bdff63cfa35ba, 110
-2017-07-26 17:55:15,535 - INFO - sync_status 60e8da53e1cf594157dddb3fb36b7a627d561a8809513073ed6bdff63cfa35ba, 110
-2017-07-26 17:55:23,535 - INFO - sync_status 60e8da53e1cf594157dddb3fb36b7a627d561a8809513073ed6bdff63cfa35ba, 110
-2017-07-26 17:55:31,536 - INFO - sync_status 60e8da53e1cf594157dddb3fb36b7a627d561a8809513073ed6bdff63cfa35ba, 110
+2017-07-31 04:18:57,119 - INFO - current_hash: 505bb73fc25a1002a7f43f9446fb45ebadd286a7ca8529288f6a57a0f3c30be0
+2017-07-31 04:18:57,119 - INFO - -------chain update 46-------
+2017-07-31 04:18:57,119 - INFO - chain after sync-----46-----45
+2017-07-31 04:19:00,116 - INFO - current_hash: 020b3e5c0e30eda5ed2b5fe22e55a54f2fa7cc499f3ee76c36f3d94cd53e9d97
+2017-07-31 04:19:00,117 - INFO - -------chain update 47-------
+2017-07-31 04:19:00,117 - INFO - chain after sync-----47-----47
+2017-07-31 04:19:03,116 - INFO - current_hash: f257011185fb891384014c402ccd6e3e742d8930888d857448a8ca9f899feaf4
+2017-07-31 04:19:03,116 - INFO - -------chain update 48-------
+2017-07-31 04:19:03,116 - INFO - chain after sync-----48-----47
+2017-07-31 04:19:11,116 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:19:19,117 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:19:27,117 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:19:35,118 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+```
+
+再恢复节点3和节点2，发现都可以恢复，excelent！
+
+```bash
+root@a3260c79fd3b:~/cita# ./admintool/release/node3/cita start 3
+root@a3260c79fd3b:~/cita# ./admintool/release/node2/cita start 2
+root@a3260c79fd3b:~/cita# ./admintool/release/node3/cita chain 3
+2017-07-31 04:20:39,150 - INFO - chain after sync-----48-----48
+2017-07-31 04:20:47,150 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:20:55,151 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:03,152 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:11,152 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:19,153 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:27,154 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:35,155 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:43,155 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:51,156 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:59,156 - INFO - sync_status 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029, 48
+2017-07-31 04:21:59,237 - INFO - current_hash: 63c5c97a86dd0bcb754ce971b3bb3be8da76e7275880418b83c7b4eecdaad029
+2017-07-31 04:21:59,237 - INFO - -------chain update 49-------
+2017-07-31 04:21:59,238 - INFO - chain after sync-----49-----49
+2017-07-31 04:21:59,304 - INFO - current_hash: eae46b9392761df43739459272450cdfa4acde3ee0406788b4f77971cb6187bf
+2017-07-31 04:21:59,304 - INFO - -------chain update 50-------
+2017-07-31 04:21:59,304 - INFO - chain after sync-----50-----50
+2017-07-31 04:22:02,301 - INFO - current_hash: 07c2af5e6601c8f91e0333a97d101be54a29c2a20a8b66fa4888dabae83bae0f
+2017-07-31 04:22:02,301 - INFO - -------chain update 51-------
+2017-07-31 04:22:02,301 - INFO - chain after sync-----51-----51
+2017-07-31 04:22:05,305 - INFO - current_hash: f0129ce4f35b3a958ac9993b33f0a1890df747900c7c19af009491aba353dedc
+2017-07-31 04:22:05,305 - INFO - -------chain update 52-------
+2017-07-31 04:22:05,305 - INFO - chain after sync-----52-----52
 ```
 
